@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Feliz Cumpleaños Mami 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff80ab, #ffb6c1, #f8bbd0);
+      background-size: 400% 400%;
+      animation: fondoInicial 10s ease infinite;
+    }
+
+    @keyframes fondoInicial {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body.abierto {
+      background: linear-gradient(135deg, #ff0000, #b71c1c, #ff4d4d);
+      background-size: 400% 400%;
+      animation: fondoRojo 12s ease infinite;
+    }
+
+    @keyframes fondoRojo {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #startButton {
+      padding: 15px 35px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ff4081, #ff80ab);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 64, 129, 0.6);
+      transition: 0.3s;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+
+    #startButton:hover {
+      background: linear-gradient(45deg, #f50057, #ff4081);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .card {
+      background: linear-gradient(160deg, #fff0f6, #ffe6f0);
+      border-radius: 25px;
+      padding: 25px;
+      width: 350px;
+      max-width: 90%;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+      animation: aparecer 2s ease-in;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      border: 3px solid rgba(255, 64, 129, 0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .card h1 {
+      color: #d81b60;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px rgba(255, 64, 129, 0.3);
+    }
+
+    .photo {
+      width: 100%;
+      border-radius: 15px;
+      margin: 10px 0;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .message {
+      font-size: 1.05rem;
+      color: #333;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: translate(-50%, -50%) scale(0.8);}
+      to {opacity: 1; transform: translate(-50%, -50%) scale(1);}
+    }
+
+    .bola {
+      position: absolute;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      font-size: 0.9rem;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .color1 { background: #e91e63; border: 3px solid #ad1457; }
+    .color2 { background: #2196f3; border: 3px solid #0d47a1; }
+    .color3 { background: #4caf50; border: 3px solid #1b5e20; }
+    .color4 { background: #ff9800; border: 3px solid #e65100; }
+    .color5 { background: #9c27b0; border: 3px solid #4a148c; }
+
+    /* Fuegos artificiales suaves */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+  <div class="container">
+    <button id="startButton">🎁 Toca aquí 🎁</button>
+
+    <div id="card" class="card hidden">
+      <h1>🎉 ¡FELIZ CUMPLEAÑOS MAMI! 🎉</h1>
+      <img src="img.jpg" alt="Foto de mamá" class="photo">
+      <p class="message">
+        Que la suerte, la alegría y el amor te acompañen hoy y siempre.  
+        ¡Eres la reina del bingo y de nuestros corazones! ❤️✨
+      </p>
+    </div>
+
+    <audio id="birthdaySong" src="cumpleaños.mp3"></audio>
+  </div>
+
+  <script>
+    const startButton = document.getElementById('startButton');
+    const card = document.getElementById('card');
+    const song = document.getElementById('birthdaySong');
+    const container = document.querySelector('.container');
+
+    startButton.addEventListener('click', () => {
+      startButton.style.display = 'none';
+      card.classList.remove('hidden');
+      document.body.classList.add('abierto');
+      song.play();
+      crearBolasBingo(20);
+      iniciarFuegosArtificiales();
+    });
+
+    function crearBolasBingo(cantidad) {
+      const letras = ['B', 'I', 'N', 'G', 'O'];
+      const colores = ['color1', 'color2', 'color3', 'color4', 'color5'];
+
+      for (let i = 0; i < cantidad; i++) {
+        const bola = document.createElement('div');
+        bola.classList.add('bola', colores[i % colores.length]);
+        const letra = letras[Math.floor(Math.random() * letras.length)];
+        const numero = Math.floor(Math.random() * 75) + 1;
+        bola.textContent = letra + numero;
+
+        bola.style.left = Math.random() * 90 + '%';
+        bola.style.top = Math.random() * 90 + '%';
+        bola.dataset.dx = (Math.random() - 0.5) * 3;
+        bola.dataset.dy = (Math.random() - 0.5) * 3;
+
+        container.appendChild(bola);
+      }
+
+      moverBolas();
+    }
+
+    function moverBolas() {
+      const bolas = document.querySelectorAll('.bola');
+      setInterval(() => {
+        bolas.forEach(bola => {
+          let x = parseFloat(bola.style.left);
+          let y = parseFloat(bola.style.top);
+          let dx = parseFloat(bola.dataset.dx);
+          let dy = parseFloat(bola.dataset.dy);
+
+          x += dx;
+          y += dy;
+
+          if (x <= 0 || x >= 95) bola.dataset.dx = -dx;
+          if (y <= 0 || y >= 95) bola.dataset.dy = -dy;
+
+          bola.style.left = x + '%';
+          bola.style.top = y + '%';
+        });
+      }, 40);
+    }
+
+    // 🎇 Fuegos artificiales suaves
+    function iniciarFuegosArtificiales() {
+      const canvas = document.getElementById('fireworks');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const fireworks = [];
+      function nuevoFuego() {
+        if (Math.random() < 0.1) {
+          const x = Math.random() * w;
+          const y = h;
+          const color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+          fireworks.push({x, y, color, vy: -6, particles: []});
+        }
+      }
+
+      function actualizar() {
+        ctx.clearRect(0, 0, w, h);
+        fireworks.forEach((fuego, i) => {
+          fuego.y += fuego.vy;
+          fuego.vy += 0.1;
+
+          if (fuego.vy >= 0 && fuego.particles.length === 0) {
+            for (let j = 0; j < 30; j++) {
+              const angle = Math.random() * Math.PI * 2;
+              const speed = Math.random() * 4 + 1;
+              fuego.particles.push({
+                x: fuego.x,
+                y: fuego.y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 1
+              });
+            }
+          }
+
+          fuego.particles.forEach((p, j) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05;
+            p.alpha -= 0.02;
+            if (p.alpha <= 0) fuego.particles.splice(j, 1);
+
+            ctx.fillStyle = fuego.color;
+            ctx.globalAlpha = p.alpha;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          if (fuego.y > h || fuego.particles.length === 0 && fuego.vy > 0) {
+            fireworks.splice(i, 1);
+          }
+        });
+        ctx.globalAlpha = 1;
+        nuevoFuego();
+        requestAnimationFrame(actualizar);
+      }
+
+      actualizar();
+    }
+  </script>
+</body>
+</html>
